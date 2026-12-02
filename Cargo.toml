@@ -1,0 +1,26 @@
+[package]
+name = "thunder-whatsapp"
+version = "0.1.0"
+edition = "2021"
+description = "ThunderWhatsApp — a fast, native WhatsApp desktop client in Rust (egui + whatsapp-rust)"
+authors = ["Mohtasim Evne Helal Talha <tm.talha.chowdhury13@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/KobiTalha/thunder-whatsapp-client"
+keywords = ["whatsapp", "egui", "desktop", "chat", "rust"]
+categories = ["gui"]
+
+[dependencies]
+# The WhatsApp protocol: pairing, E2E messages, history. We do NOT write
+# any of the protocol ourselves — same deal as ZapFast.
+whatsapp-rust = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+# Native desktop UI (immediate-mode GUI) + app shell.
+eframe = { version = "0.31", features = ["default_fonts"] }
+egui = "0.31"
+# Renders the pairing QR code into pixels for egui.
+qrcode = "0.14"
+
+[profile.dev]
+# whatsapp-rust is a big dependency graph; a little optimisation keeps
+# debug builds responsive without waiting for a release build.
+opt-level = 1

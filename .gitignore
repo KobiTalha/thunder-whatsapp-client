@@ -1,0 +1,15 @@
+# Rust build output
+/target/
+
+# WhatsApp session database (contains your login session — never commit)
+/whatsapp.db
+/whatsapp.db-*
+whatsapp.db*
+
+# Editor / OS artefacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.log
